@@ -1,6 +1,12 @@
 from pathlib import Path
 from datetime import datetime
 
+extensions = {
+    ".txt",
+    ".pdf",
+    ".docx",
+}
+
 def scan_directory(root_folder):
     root = Path(root_folder)
 
@@ -8,13 +14,17 @@ def scan_directory(root_folder):
         print("Folder does not exist.")
         return
     
+    file = []
+    
     for item in root.rglob("*"):
-       if item.is_file():
-        print('-' * 40)
-        print(f"Name: {item.name}, Path: {item}")
-        print(f"Extension: {item.suffix}")
-        stats = item.stat()
-        print(f"Size: {stats.st_size} bytes, Last Modified: {datetime.fromtimestamp(stats.st_mtime)}")
-        print(f"Path: {item.resolve()}")
-        print('-' * 40)
+       if item.is_file() and item.suffix in extensions:
+        file.append({
+            "name": item.name,
+            "path": str(item.resolve()),
+            "extension": item.suffix.lower(),
+            "size": item.stat().st_size
+        })
+        
+
+    return file
     

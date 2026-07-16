@@ -1,4 +1,5 @@
 from scanner.scan import scan_directory
 
 
-scan_directory(r"C:")
+list = scan_directory(r"D:\SEM7_NOTES")
+print(list[0])
