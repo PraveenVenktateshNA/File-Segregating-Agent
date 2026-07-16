@@ -1,0 +1,4 @@
+hello this book is about the history of computer science 
+and its impact on modern technology. It covers key developments, 
+influential figures, and the evolution of programming languages 
+over the decades.

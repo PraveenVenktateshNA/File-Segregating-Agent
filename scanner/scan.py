@@ -14,11 +14,11 @@ def scan_directory(root_folder):
         print("Folder does not exist.")
         return
     
-    file = []
+    files = []
     
     for item in root.rglob("*"):
        if item.is_file() and item.suffix in extensions:
-        file.append({
+        files.append({
             "name": item.name,
             "path": str(item.resolve()),
             "extension": item.suffix.lower(),
@@ -26,5 +26,5 @@ def scan_directory(root_folder):
         })
         
 
-    return file
+    return files
     
